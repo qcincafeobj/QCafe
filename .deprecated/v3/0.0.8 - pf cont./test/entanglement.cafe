@@ -1,0 +1,9 @@
+input ../qc.cafe .
+
+open QUANTUM-INTERPRETER .
+    red H(7) x H(6) x H(5) x H(4) x H(3) x H(2) x H(1) x H(0) x (
+          |0> @ |0> @ |0> @ |0> @ |0> 
+        @ |0> @ |0> @ |0> @ |0> @ |0> 
+        @ |0> @ |0> @ |0>
+    ) .
+close

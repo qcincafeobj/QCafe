@@ -1,0 +1,9 @@
+input ../qc.cafe .
+
+set trace on
+
+open QUANTUM-INTERPRETER .
+    red cos(5/4 pi) .
+close
+
+set trace off

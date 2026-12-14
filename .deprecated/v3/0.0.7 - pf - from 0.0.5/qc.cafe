@@ -62,12 +62,6 @@ mod! REAL {
     eq R1 - R2 = R1 + (- R2) .
     eq rzero * R = rzero .
     
-    -- new
-    eq rzero * RT = rzero .
-    eq RT * rzero = rzero .
-    eq rzero * N  = rzero .
-    eq N * rzero  = rzero .
-    
     -- Built toward cosine and angles in the range [0, pi / 2]
     eq 0 pi = rzero .
     
@@ -145,6 +139,15 @@ mod! REAL {
     op _*_ : Rat Real -> Real {prec: 31} .
     op _*_ : Real Rat -> Real {prec: 31} .
     eq R * RT = RT * R .
+    
+    -- new  
+    op _*_ : Rat RZero -> RZero {prec: 31} .
+    op _*_ : RZero Rat -> RZero {prec: 31} .
+
+    eq rzero * RT = rzero .
+    eq RT * rzero = rzero .
+    eq rzero * N  = rzero .
+    eq N * rzero  = rzero .
 
     ceq R / R = cos(rzero) if ((R = rzero) = false) .
     ceq (R1 + R2 > rzero) = true if ((R1 > rzero) and (R2 > rzero)) .

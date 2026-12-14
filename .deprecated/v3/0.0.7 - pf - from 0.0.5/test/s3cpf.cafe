@@ -1,5 +1,6 @@
 input ../qc.cafe .
 set trace on
+
 mod! SHOR-3-QUBIT-CODE-PHASE-FLIP {
     pr(PNAT)
     pr(QUANTUM-INTERPRETER)
@@ -19,23 +20,24 @@ mod! SHOR-3-QUBIT-CODE-PHASE-FLIP {
     vars C C1 C2 : Complex .
     vars NzPN : NzPNat .
 
-    op shor-3-qubit-simulation : -> Statement .
-    op s3cpf-initializer         : -> Statement .
+    op shor-3-qubit-simulation   : -> Statement .
     op s3cpf-encoder             : -> Statement .
     op s3cpf-noisy-channel       : -> Statement .
     op s3cpf-syndrome-extractor  : -> Statement .
     op s3cpf-meas-and-correction : -> Statement .
     op s3cpf-decoder             : -> Statement .
 
-    eq execute(s3cpf-initializer, K) = K @ |0> @ |0> @ |ancillas> .
-
     eq s3cpf-encoder = (
+        s3cpf-pre-processor;
         C X(0, 1);
         C X(0, 2);
         H(0);
         H(1);
         H(2)
     ) .
+    
+    op s3cpf-pre-processor : -> Statement .
+    eq execute(s3cpf-pre-processor, K) = (K @ |0> @ |0>) @ |ancillas> .
     
     eq s3cpf-syndrome-extractor = (
         C X(3, 0);
@@ -52,24 +54,26 @@ mod! SHOR-3-QUBIT-CODE-PHASE-FLIP {
         else (if M(4) then Z(2) else skip endif)
         endif
     ) .
-
-    eq execute(s3cpf-decoder, K) = getQubitByIndex(0, K) .
+    
+    eq s3cpf-decoder = (
+        H(2);
+        H(1);
+        H(0);
+        C X(0, 2);
+        C X(0, 1);
+        s3cpf-post-processor
+    ) .
+    
+    op s3cpf-post-processor : -> Statement .
+    eq execute(s3cpf-post-processor, K) = getQubitByIndex(0, K) .
 
     eq shor-3-qubit-simulation = (
-        s3cpf-initializer;
         s3cpf-encoder;
         s3cpf-noisy-channel;
         s3cpf-syndrome-extractor;
-        s3cpf-meas-and-correction
+        s3cpf-meas-and-correction;
+        s3cpf-decoder
     ) .
-    -- eq shor-3-qubit-simulation = (
-    --     s3cpf-initializer;
-    --     s3cpf-encoder;
-    --     s3cpf-noisy-channel;
-    --     s3cpf-syndrome-extractor;
-    --     s3cpf-meas-and-correction;
-    --     s3cpf-decoder
-    -- ) .
 
     op verification-result : -> Bool .
     eq verification-result = (
