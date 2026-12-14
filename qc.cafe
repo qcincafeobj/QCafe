@@ -185,8 +185,8 @@ mod! COMPLEX {
     op _*_ : Complex Complex -> Complex {prec: 31 assoc comm} .
     op _/_ : Complex Complex -> Complex {prec: 31 l-assoc} .
 
-    op _*_ : Complex Rat -> Complex {prec: 31 assoc} .
-    op _*_ : Rat Complex -> Complex {prec: 31 assoc} .
+    op _*_ : Complex Rat -> Complex {prec: 31} .
+    op _*_ : Rat Complex -> Complex {prec: 31} .
     
     op _/_ : Complex Rat -> Complex {prec: 31 l-assoc} .
 
@@ -227,7 +227,7 @@ mod! COMPLEX {
     eq C + (- C) = rzero .
     eq - i R   = i (- R) .
 
-    -- addition, substraction
+    -- addition, subtraction
     eq rzero + C   = C .
     eq i R1 + i R2 = i (R1 + R2) .
     eq i R1 - i R2 = i (R1 - R2) .
@@ -264,7 +264,6 @@ mod! COMPLEX {
     eq (C1 + C2)^* = (C1 ^*) + (C2 ^*) .
 
     eq (C ^*) ^* = C .
-    -- eq (C * RT) ^* = (C ^*) * RT .
     eq (C * RT) ^* = RT * (C ^*) .
     eq (RT * C) ^* = RT * (C ^*) .
     
@@ -272,30 +271,41 @@ mod! COMPLEX {
     eq e^(i R)  = cos(R) + (i sin(R)) .
 
     -- coefficient isolation
-    eq C + C = (2 * cos(rzero)) * C .
+    eq C + C = 2 * C .
     eq RT * C1 + RT * C2 = RT * (C1 + C2) .
+    eq C1 * RT + C2 * RT = RT * (C1 + C2) .
+    eq RT1 * C + RT2 * C = (RT1 + RT2) * C .
+    
     eq (RT * C1) * C2 = RT * (C1 * C2) .
     eq C1 * (RT * C2) = RT * (C1 * C2) .
+
     eq C1 / (NzRT * C2) = (1 / NzRT) * (C1 / C2) .
     eq (RT * C1) / C2 = RT * (C1 / C2) .
     eq RT1 * (RT2 * C) = (RT1 * RT2) * C .
+    
     eq (C1 * RT) / C2 = RT * (C1 / C2) .
     eq RT * (C / NzRT) = (RT / NzRT) * C .
     eq (N1 + N2) / NzRT = (N1 / NzRT) + (N2 / NzRT) .
     eq 1 * C = C .
-    eq - (RT * C) = RT * (- C) .
-    eq - (C * RT) = RT * (- C) .
     
-
     -- square root
-    eq sqrt(C) * sqrt(C) = C .
-    ceq (R * C) / sqrt(R) = sqrt(R) * C if (R = rzero) = false .
-    eq sqrt(C1 * C2) = sqrt(C1) * sqrt(C2) .
-    eq sqrt(C1 / C2) = sqrt(C1) / sqrt(C2) .
+    ceq sqrt(R) * sqrt(R) = R if R > rzero .
+    ceq sqrt(RT) * sqrt(RT) = RT * cos(rzero) if RT > 0 .
+    ceq sqrt(RT1) * sqrt(RT2) = sqrt(RT1 * RT2) if (RT1 > 0) and (RT2 > 0) .
+    eq (C / sqrt(RT1)) * RT2 = C * ((RT2 * cos(rzero)) / sqrt(RT1)) .
+    ceq (R * C) / (R * RT) = C / (RT * cos(rzero)) if (R = rzero) = false .
+
+    ceq (R * C) / sqrt(R) = sqrt(R) * C if R > rzero .
+    ceq (C * R) / sqrt(R) = sqrt(R) * C if R > rzero .
+    ceq sqrt(R * C) = sqrt(R) * sqrt(C) if R > rzero .
+    ceq sqrt(C * R) = sqrt(R) * sqrt(C) if R > rzero .
+    ceq sqrt(R / C) = sqrt(R) / sqrt(C) if R > rzero .
+    ceq sqrt(C / R) = sqrt(C) / sqrt(R) if R > rzero .
+    
     eq sqrt(cos(rzero)) = cos(rzero) .
 
-    eq sqrt(RT * C)  = sqrt(RT) * sqrt(C) .
-    eq sqrt(C * RT)  = sqrt(RT) * sqrt(C) .
+    ceq sqrt(RT * C)  = sqrt(RT) * sqrt(C) if (RT > 0) .
+    ceq sqrt(C * RT)  = sqrt(RT) * sqrt(C) if (RT > 0) .
     eq (sqrt(C))^*   = sqrt(C ^*) .
     ceq (sqrt(RT))^* = sqrt(RT) if (RT > 0) .
     eq sqrt(0) = rzero .
@@ -360,7 +370,7 @@ mod! BRAKET {
     
     -- _x_ : innprod, outprod, matmul
     op _x_ : Bra Ket -> Complex {prec: 31 assoc} .      -- innprod   <_|_>
-    op _x_ : Ket Bra -> Mat {prec: 31 assoc} .          -- outerprod |_><_|
+    op _x_ : Ket Bra -> Mat {prec: 31 assoc} .          -- outprod   |_><_|
     
     op -_  : Mat -> Mat {prec: 15} .
     op _+_ : Mat Mat -> Mat {prec: 33 assoc comm} .
@@ -435,6 +445,10 @@ mod! BRAKET {
     
     eq K1 @ K + K2 @ K = (K1 + K2) @ K .
     eq K @ K1 + K @ K2 = K @ (K1 + K2) .
+    eq C1 * (K1 @ K) + C2 * (K2 @ K) = (C1 * K1 + C2 * K2) @ K .
+    eq C1 * (K1 @ K) +       K2 @ K  = (C1 * K1 +      K2) @ K .
+    eq C1 * (K @ K1) + C2 * (K @ K2) = K @ (C1 * K1 + C2 * K2) .
+    eq C1 * (K @ K1) +       K @ K2  = K @ (C1 * K1 +      K2) .
 
     eq (K1 + K2) x B = K1 x B + K2 x B . -- nqss: can ignore
     eq K x (B1 + B2) = K x B1 + K x B2 . -- nqss: can ignore
@@ -474,7 +488,6 @@ mod! BRAKET {
     eq - M = (- cos(rzero)) * M .
     eq - K = (- cos(rzero)) * K .
 
-    -- eq (RT * cos(rzero)) * (C * M) = (RT * C) * M .
     eq C * (M1 + M2) = C * M1 + C * M2 . -- t
 
     eq C1 * M + C2 * M = (C1 + C2) * M .
@@ -517,7 +530,7 @@ mod! GATE {
     
     [Gate ControlledGate < Mat]
     [GateName]
-    [Measurement Normalizer < MetrologyHandler]
+    [Measurement Normalizer < MeasHandler]
     [ParallelMat < Mat]
 
     -- gates supported
@@ -534,14 +547,11 @@ mod! GATE {
 
     op bmat : GateName -> Mat .
 
-    -- op _@_ : Gate Gate -> Gate {prec: 31 r-assoc} . -- tenprod
     op _x_ : Gate Ket -> Ket {prec: 31 r-assoc} .   -- matmul
 
-    op _x_ : MetrologyHandler Ket -> Ket {prec: 31 r-assoc strat: (2 1 0)} .
-    op _x_ : MetrologyHandler MetrologyHandler -> MetrologyHandler {prec: 31} .
+    op _x_ : MeasHandler Ket -> Ket {prec: 31 r-assoc strat: (2 1 0)} .
+    op _x_ : MeasHandler MeasHandler -> MeasHandler {prec: 31} .
     
-    -- op P : Mat -> ParallelMat .
-
     op measOp : Mat -> Measurement {constr} .
     op normalizer : -> Normalizer {constr} .
 
@@ -552,7 +562,7 @@ mod! GATE {
     vars BB : BasisBra .
     vars M M1 M2 : Mat .
     vars NL : NatList .
-    vars MH1 MH2 : MetrologyHandler .   
+    vars MH1 MH2 : MeasHandler .   
     vars C C1 C2 : Complex .
 
     eq bmat(X)  = (|0><1| + |1><0|) .
@@ -648,10 +658,10 @@ mod! QUANTUM-INTERPRETER {
     pr(COMPLEX)
     pr(POST-PROCESSING)
     pr(GATE)
-    [MetrologyHandler < Statement]
+    [MeasHandler < Statement]
     [Mat < Statement]
     [Ket < KetSet]
-    [Bool < Flag]
+    [Flag]
 
     op _@_ : KetSet KetSet -> KetSet {prec: 71 assoc constr} .
     op _V_ : KetSet KetSet -> KetSet {prec: 73 assoc comm} .
@@ -671,7 +681,7 @@ mod! QUANTUM-INTERPRETER {
     vars KS KS1 KS2 : KetSet .
     vars N : Nat .
     vars STM STM1 STM2 : Statement .
-    vars MH : MetrologyHandler .
+    vars MH : MeasHandler .
 
     eq if M(N) then STM1 else STM2 endif = (
         (P1(N); normalizer; STM1) U 

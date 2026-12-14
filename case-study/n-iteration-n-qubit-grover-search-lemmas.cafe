@@ -60,7 +60,7 @@ mod! GROVER-LEMMAS {
 --> 1. Proof of equivalence between the superposition state
 --> and the Hadamard transform result state
 --> ==========================================================================================
---> Proof of (∀N:NzPNat) H^(@ N) x |0>^(@ N) = |psi>(N)
+--> Proof of Lemma 1 (∀N:NzPNat) H^(@ N) x |0>^(@ N) = |psi>(N)
 --> by structural induction on N
 --> ------------------------------------------------------------------------------------------
 --> Base case:
@@ -90,7 +90,7 @@ close
 -->
 --> 2. Proof of "the superposition vector is a unit vector"
 --> ==========================================================================================
---> Proof of (∀N:NzPNat) (|psi>(N) ^+) x |psi>(N) = cos(rzero)
+--> Proof of Lemma 2 (∀N:NzPNat) (|psi>(N) ^+) x |psi>(N) = cos(rzero)
 --> by structural induction on N
 --> ------------------------------------------------------------------------------------------
 --> Base case:
@@ -120,7 +120,7 @@ close
 -->
 --> 3. Proofs of inner product properties
 --> ==========================================================================================
---> 3.1. Proof of (∀N:NzPNat)(∀PN:PNat) (|non-sol PN >(N) ^+) x |non-sol PN >(N) = cos(rzero)
+--> 3.1. Proof of Lemma 3 (∀N:NzPNat)(∀PN:PNat) (|non-sol PN >(N) ^+) x |non-sol PN >(N) = cos(rzero)
 --> by reduction on N
 open GROVER-LEMMAS .
     op n : -> NzPNat .
@@ -130,7 +130,7 @@ open GROVER-LEMMAS .
     red (|non-sol PN >(n) ^+) x |non-sol PN >(n) = cos(rzero) .
 close
 --> ------------------------------------------------------------------------------------------
---> 3.2. Proof of (∀N:NzPNat)(∀PN:PNat) (|non-sol PN >(N) ^+) x |sol PN >(N) = rzero
+--> 3.2. Proof of Lemma 4 (∀N:NzPNat)(∀PN:PNat) (|non-sol PN >(N) ^+) x |sol PN >(N) = rzero
 --> by reduction on N
 open GROVER-LEMMAS .
     op n : -> NzPNat .
@@ -140,7 +140,7 @@ open GROVER-LEMMAS .
     red (|non-sol PN >(n) ^+) x |sol PN >(n) = rzero .
 close
 --> ------------------------------------------------------------------------------------------
---> 3.3. Proof of (∀N:NzPNat)(∀PN:PNat) (|sol PN >(N) ^+) x |non-sol PN >(N) = rzero
+--> 3.3. Proof of Lemma 5 (∀N:NzPNat)(∀PN:PNat) (|sol PN >(N) ^+) x |non-sol PN >(N) = rzero
 --> by reduction on N
 open GROVER-LEMMAS .
     op n : -> NzPNat .
@@ -150,7 +150,7 @@ open GROVER-LEMMAS .
     red (|sol PN >(n) ^+) x |non-sol PN >(n) = rzero .
 close
 --> ------------------------------------------------------------------------------------------
---> 3.4. Proof of (∀N:NzPNat)(∀PN:PNat) (|sol PN >(N) ^+) x |sol PN >(N) = cos(rzero)
+--> 3.4. Proof of Lemma 6 (∀N:NzPNat)(∀PN:PNat) (|sol PN >(N) ^+) x |sol PN >(N) = cos(rzero)
 --> by reduction on N
 open GROVER-LEMMAS .
     op n : -> NzPNat .

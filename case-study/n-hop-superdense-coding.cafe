@@ -42,13 +42,12 @@ mod! N-HOP-SUPERDENSE-CODING {
         n-sdc(NzPN)
     ) .
 
-    eq [additional-rule-1] : 2 * (cos(1/4 * pi) * cos(1/4 * pi)) = cos(rzero) .
-    eq [additional-rule-2] : 2 * (cos(1/4 * pi) * (cos(1/4 * pi) * C)) = C .
+    eq 2 * (cos(1/4 * pi) * cos(1/4 * pi)) * K = K .
 }
 
 --> ==========================================================================================
---> Proof of (∀PN:PNat) n-sdc(PN) = classical-ketset
---> by structural induction on PN
+--> Proof of (∀N:NzPNat) n-sdc(N) = classical-ketset
+--> by structural induction on N
 --> ------------------------------------------------------------------------------------------
 --> Base case:
 --> w2s: n-sdc(s(0)) = classical-ketset

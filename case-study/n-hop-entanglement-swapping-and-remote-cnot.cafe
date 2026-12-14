@@ -63,10 +63,7 @@ mod! N-HOP-ENTANGLEMENT-SWAPPING-REMOTE-CNOT {
     eq |bell>(BK1, BK2) = C X(0, 1) x H(0) x (BK1 @ BK2) .
     eq |epr> = |bell>(|0>, |0>) .
 
-    -- "0 hop" means standard entanglement
-    -- "n hop(s) >= 1" means entanglement swapping
-    eq n-es(0)       = |epr> .
-    eq n-es(s(0))    = execute(es-program, n-es(0)) .
+    eq n-es(s(0))    = execute(es-program, |epr>) .
     eq n-es(s(NzPN)) = execute(es-program, n-es(NzPN)) .
     
     -- Remote CNOT on n-hop ES
@@ -76,21 +73,12 @@ mod! N-HOP-ENTANGLEMENT-SWAPPING-REMOTE-CNOT {
     ) .
 
     eq cos(rzero) / sqrt(2) = cos(1/4 * pi) .
-    eq cos(1/4 * pi) * sqrt(2) = cos(rzero) .
-
     eq C * C1 + C * C2 = C * (C1 + C2) .
 }
 
 --> ==========================================================================================
---> 1. Proof of (∀N:PNat) n-es(N) = |epr>
+--> 1. Proof of (∀N:NzPNat) n-es(N) = |epr>
 --> by structural induction on N
---> ------------------------------------------------------------------------------------------
---> Trivial case (0 hop):
---> w2s: n-es(0) = |epr>
-open N-HOP-ENTANGLEMENT-SWAPPING-REMOTE-CNOT .
-    -- w2s
-    red n-es(0) = |epr> .
-close
 --> ------------------------------------------------------------------------------------------
 --> Base case:
 --> w2s: n-es(s(0)) = |epr>
@@ -125,10 +113,10 @@ close
 --> w2s: rcx-on-n-es(n, |psi1>, |psi2>) = C X(0, 1) x (|psi1> @ |psi2>)
 open N-HOP-ENTANGLEMENT-SWAPPING-REMOTE-CNOT .
     -- fc
-    op n : -> PNat .
+    op n : -> NzPNat .
 
     -- lemma
-    eq n-es(PN) = |epr> .
+    eq n-es(NzPN) = |epr> .
 
     -- w2s
     red rcx-on-n-es(n, |psi1>, |psi2>) = C X(0, 1) x (|psi1> @ |psi2>) .
